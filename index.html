@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smoke & Yard BBQ | Backyard Cookout, Brought to You</title>
+<meta name="description" content="Smoke & Yard BBQ food truck — slow-smoked brisket, ribs, and pulled pork. Find our schedule, see the menu, and book us for your next event.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Smoke & Yard BBQ">
+<meta property="og:description" content="Backyard cookout flavor, brought straight to you. Slow-smoked BBQ food truck.">
+<meta property="og:type" content="website">
+
+<!-- Schema.org LocalBusiness -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  "name": "Smoke & Yard BBQ",
+  "servesCuisine": "Barbecue",
+  "description": "Mobile BBQ food truck serving slow-smoked brisket, ribs, and pulled pork.",
+  "priceRange": "$$"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --charcoal: #1C1714;
+    --charcoal-soft: #271F1A;
+    --ember: #D9621A;
+    --ember-dark: #B84E12;
+    --mustard: #E8A33D;
+    --smoke: #8A8178;
+    --paper: #F2E9DA;
+    --paper-dim: #E5D9C4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--charcoal);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .display {
+    font-family: 'Anton', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .serif {
+    font-family: 'Fraunces', serif;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  img { max-width: 100%; display: block; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 5%;
+    background: linear-gradient(to bottom, rgba(28,23,20,0.85), transparent);
+  }
+
+  .nav-logo {
+    color: var(--paper);
+    font-size: 1.3rem;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .nav-links a {
+    color: var(--paper);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--mustard); }
+
+  .nav-toggle {
+    display: none;
+    color: var(--paper);
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  @media (max-width: 760px) {
+    .nav-links {
+      position: fixed;
+      top: 0; right: -100%;
+      width: 70%; height: 100vh;
+      background: var(--charcoal);
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2rem 2rem;
+      gap: 1.75rem;
+      transition: right 0.3s ease;
+    }
+    .nav-links.open { right: 0; }
+    .nav-toggle { display: block; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--charcoal);
+    color: var(--paper);
+    padding: 7rem 6% 4rem;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(217,98,26,0.35), transparent 70%),
+      radial-gradient(ellipse 50% 30% at 30% 20%, rgba(232,163,61,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .smoke-wisp {
+    position: absolute;
+    bottom: 0;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(242,233,218,0.10), transparent 70%);
+    border-radius: 50%;
+    filter: blur(8px);
+    animation: drift 9s ease-in infinite;
+    pointer-events: none;
+  }
+  .smoke-wisp.s2 { left: 20%; width: 140px; height: 140px; animation-delay: 2.5s; animation-duration: 11s; }
+  .smoke-wisp.s3 { left: 65%; width: 120px; height: 120px; animation-delay: 5s; animation-duration: 8s; }
+  .smoke-wisp.s1 { left: 42%; }
+
+  @keyframes drift {
+    0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+    15% { opacity: 0.6; }
+    100% { transform: translateY(-70vh) translateX(40px) scale(1.6); opacity: 0; }
+  }
+
+  .eyebrow {
+    position: relative;
+    z-index: 2;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mustard);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+
+  .hero h1 {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(3.2rem, 9vw, 6.8rem);
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  }
+
+  .hero h1 .accent { color: var(--ember); }
+
+  .hero-sub {
+    position: relative;
+    z-index: 2;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--paper-dim);
+    max-width: 36ch;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-ctas {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.95rem 2.1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    border: 2px solid transparent;
+  }
+  .btn-primary {
+    background: var(--ember);
+    color: var(--paper);
+    box-shadow: 0 4px 0 var(--ember-dark);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ember-dark); }
+  .btn-ghost {
+    border-color: var(--paper-dim);
+    color: var(--paper);
+  }
+  .btn-ghost:hover { background: rgba(242,233,218,0.1); }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: var(--smoke);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .scroll-cue::after {
+    content: '';
+    width: 1px;
+    height: 28px;
+    background: linear-gradient(to bottom, var(--smoke), transparent);
+    animation: pulse-line 2s ease-in-out infinite;
+  }
+  @keyframes pulse-line { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  /* ===== SECTION SHARED ===== */
+  section { padding: 6rem 6%; }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .section-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ember-dark);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .section-head h2 {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    color: var(--charcoal);
+  }
+
+  /* ===== STORY ===== */
+  .story {
+    background: var(--paper);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    padding: 6rem 6%;
+  }
+  .story p {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    line-height: 1.65;
+    color: var(--charcoal-soft);
+    margin-bottom: 1.3rem;
+  }
+  .story-img {
+    aspect-ratio: 4/5;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -10px rgba(28,23,20,0.35);
+  }
+  .story-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  @media (max-width: 800px) {
+    .story { grid-template-columns: 1fr; gap: 2.5rem; }
+    .story-img { order: -1; }
+  }
+
+  /* ===== MENU ===== */
+  .menu {
+    background: var(--charcoal);
+    color: var(--paper);
+  }
+  .menu .section-eyebrow { color: var(--mustard); }
+  .menu .section-head h2 { color: var(--paper); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: rgba(242,233,218,0.12);
+    max-width: 1100px;
+    margin: 0 auto;
+    border: 1px solid rgba(242,233,218,0.12);
+  }
+
+  .menu-item {
+    background: var(--charcoal);
+    padding: 2.2rem 2rem;
+    transition: background 0.25s;
+  }
+  .menu-item:hover { background: var(--charcoal-soft); }
+
+  .menu-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .menu-item-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+  }
+
+  .menu-item-price {
+    font-family: 'Anton', sans-serif;
+    color: var(--ember);
+    font-size: 1.1rem;
+    white-space: nowrap;
+  }
+
+  .menu-item-desc {
+    color: var(--smoke);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .menu-note {
+    text-align: center;
+    margin-top: 2.5rem;
+    color: var(--smoke);
+    font-size: 0.9rem;
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+  }
+
+  /* ===== FIND THE SMOKE (signature schedule) ===== */
+  .find-smoke {
+    background: var(--paper-dim);
+  }
+
+  .gauge-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .gauge-track {
+    position: relative;
+    border-left: 3px solid var(--smoke);
+    margin-left: 1rem;
+  }
+
+  .gauge-day {
+    position: relative;
+    padding: 1.6rem 0 1.6rem 2.5rem;
+    border-bottom: 1px solid rgba(28,23,20,0.08);
+  }
+  .gauge-day:last-child { border-bottom: none; }
+
+  .gauge-day::before {
+    content: '';
+    position: absolute;
+    left: -8.5px;
+    top: 2rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--paper-dim);
+    border: 3px solid var(--smoke);
+  }
+
+  .gauge-day.is-today::before {
+    background: var(--ember);
+    border-color: var(--ember-dark);
+    box-shadow: 0 0 0 6px rgba(217,98,26,0.18);
+  }
+
+  .gauge-day-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .gauge-day-name {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.02em;
+  }
+
+  .gauge-day.is-today .gauge-day-name { color: var(--ember-dark); }
+
+  .gauge-today-tag {
+    display: inline-block;
+    background: var(--ember);
+    color: var(--paper);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    margin-left: 0.7rem;
+    vertical-align: middle;
+  }
+
+  .gauge-time {
+    font-size: 0.9rem;
+    color: var(--smoke);
+    font-weight: 500;
+  }
+
+  .gauge-loc {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    margin-top: 0.3rem;
+    color: var(--charcoal-soft);
+  }
+
+  .gauge-off .gauge-day-name, .gauge-off .gauge-time { color: var(--smoke); opacity: 0.6; }
+  .gauge-off .gauge-loc { color: var(--smoke); font-style: italic; }
+
+  /* ===== EVENTS / CATERING ===== */
+  .catering {
+    background: var(--paper);
+    text-align: center;
+  }
+  .catering-box {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--charcoal);
+    color: var(--paper);
+    padding: 3.5rem 3rem;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+  .catering-box::before {
+    content: '';
+    position: absolute;
+    top: -40%; right: -20%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(217,98,26,0.25), transparent 70%);
+  }
+  .catering-box h3 {
+    font-family: 'Anton', sans-serif;
+    text-transform: uppercase;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .catering-box p {
+    font-family: 'Fraunces', serif;
+    color: var(--paper-dim);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  /* ===== CONTACT / FOOTER ===== */
+  footer {
+    background: var(--charcoal);
+    color: var(--paper-dim);
+    padding: 4rem 6% 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto 3rem;
+  }
+  .footer-brand {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.5rem;
+    color: var(--paper);
+    margin-bottom: 0.8rem;
+  }
+  .footer-tag {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--smoke);
+    font-size: 0.95rem;
+  }
+  .footer-col h4 {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mustard);
+    margin-bottom: 1rem;
+  }
+  .footer-col a, .footer-col p {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--paper-dim);
+    margin-bottom: 0.6rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--ember); }
+
+  .footer-bottom {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--smoke);
+    border-top: 1px solid rgba(242,233,218,0.1);
+    padding-top: 1.5rem;
+  }
+
+  @media (max-width: 760px) {
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    section { padding: 4rem 6%; }
+    .catering-box { padding: 2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo display">Smoke & Yard</div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#menu">Menu</a>
+    <a href="#schedule">Find Us</a>
+    <a href="#catering">Book Us</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="smoke-wisp s1"></div>
+  <div class="smoke-wisp s2"></div>
+  <div class="smoke-wisp s3"></div>
+  <div class="eyebrow">Low & Slow Since the First Bite</div>
+  <h1 class="display">The Backyard <span class="accent">Cookout</span><br>Comes to You</h1>
+  <p class="hero-sub">Brisket rubbed at dawn, smoked till dusk. We park, we plate, you eat like it's Saturday in July.</p>
+  <div class="hero-ctas">
+    <a href="#schedule" class="btn btn-primary">Find the Smoke</a>
+    <a href="#menu" class="btn btn-ghost">See the Menu</a>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<section class="story">
+  <div class="story-copy">
+    <div class="section-eyebrow">Our Story</div>
+    <h2 class="display" style="font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 1.5rem;">Built on a Backyard Smoker</h2>
+    <p>Smoke & Yard started the way most good barbecue does — with a secondhand smoker, a stubborn streak, and neighbors who kept showing up uninvited because the smell carried three houses down.</p>
+    <p>We never set out to run a restaurant. We just kept feeding people. Eventually the truck became the only way to keep up.</p>
+    <p>Same rub. Same wood. Same nine-hour cook. Just a lot more plates.</p>
+  </div>
+  <div class="story-img">
+    <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=800&q=80" alt="Slow-smoked brisket resting on a cutting board">
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="section-head">
+    <div class="section-eyebrow">On the Smoker</div>
+    <h2 class="display">The Menu</h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <span class="menu-item-name">Brisket Plate</span>
+        <span class="menu-item-price">$16</span>
+      </div>
+      <p class="menu-item-desc">14-hour smoked brisket, bark thick as bark gets. Two sides, white bread, pickles.</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <span class="menu-item-name">Pulled Pork Sandwich</span>
+        <span class="menu-item-price">$11</span>
+      </div>
+      <p class="menu-item-desc">Hand-pulled shoulder, vinegar slaw, brioche bun. Add our hot sauce if you mean it.</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <span class="menu-item-name">Half Rack Ribs</span>
+        <span class="menu-item-price">$15</span>
+      </div>
+      <p class="menu-item-desc">St. Louis cut, dry rub first, glazed last 20 minutes over the coals.</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <span class="menu-item-name">Smoked Sausage Link</span>
+        <span class="menu-item-price">$9</span>
+      </div>
+      <p class="menu-item-desc">Coarse-ground, snap-skin, straight off the grate. One side included.</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <span class="menu-item-name">Mac & Cheese</span>
+        <span class="menu-item-price">$5</span>
+      </div>
+      <p class="menu-item-desc">Sharp cheddar, smoked over the coals for the last hour. Side or solo, no judgment.</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <span class="menu-item-name">Collard Greens</span>
+        <span class="menu-item-price">$5</span>
+      </div>
+      <p class="menu-item-desc">Slow-braised with smoked turkey neck. The side that converts skeptics.</p>
+    </div>
+  </div>
+  <p class="menu-note">Cash, card, and tap all welcome. Ask about the family-size trays.</p>
+</section>
+
+<section class="find-smoke" id="schedule">
+  <div class="section-head">
+    <div class="section-eyebrow">This Week</div>
+    <h2 class="display">Find the Smoke</h2>
+  </div>
+  <div class="gauge-wrap">
+    <div class="gauge-track">
+      <div class="gauge-day is-today">
+        <div class="gauge-day-row">
+          <span class="gauge-day-name display">Thursday <span class="gauge-today-tag">Today</span></span>
+          <span class="gauge-time">11:30am – 7:00pm</span>
+        </div>
+        <p class="gauge-loc">Liberty Station Farmers Market, San Diego</p>
+      </div>
+      <div class="gauge-day">
+        <div class="gauge-day-row">
+          <span class="gauge-day-name display">Friday</span>
+          <span class="gauge-time">5:00pm – 9:00pm</span>
+        </div>
+        <p class="gauge-loc">North Park Brewing Co. — parking lot pop-up</p>
+      </div>
+      <div class="gauge-day">
+        <div class="gauge-day-row">
+          <span class="gauge-day-name display">Saturday</span>
+          <span class="gauge-time">12:00pm – 8:00pm</span>
+        </div>
+        <p class="gauge-loc">Ocean Beach Pier Lot</p>
+      </div>
+      <div class="gauge-day">
+        <div class="gauge-day-row">
+          <span class="gauge-day-name display">Sunday</span>
+          <span class="gauge-time">11:00am – 4:00pm</span>
+        </div>
+        <p class="gauge-loc">Private booking — catch us next week</p>
+      </div>
+      <div class="gauge-day gauge-off">
+        <div class="gauge-day-row">
+          <span class="gauge-day-name display">Mon – Wed</span>
+          <span class="gauge-time">Off the road</span>
+        </div>
+        <p class="gauge-loc">Smoking for the weekend. Building flavor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="catering" id="catering">
+  <div class="catering-box">
+    <h3 class="display">Book the Truck</h3>
+    <p>Birthdays, backyard parties, office lunches, weddings that need real food. We'll bring the smoker to your spot.</p>
+    <a href="#contact" class="btn btn-primary">Get a Quote</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-brand display">Smoke & Yard</div>
+      <p class="footer-tag">Backyard cookout, brought to you.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Get In Touch</h4>
+      <a href="tel:6195550182">(619) 555-0182</a>
+      <a href="mailto:hello@smokeandyard.com">hello@smokeandyard.com</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow the Smoke</h4>
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Smoke & Yard BBQ. Demo site.</div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
